@@ -13,6 +13,8 @@
     "build:frontend": "npm run build --workspace frontend",
     "typecheck:backend": "npm run typecheck --workspace backend",
     "typecheck:frontend": "npm run typecheck --workspace frontend",
+    "typecheck:all": "npm run typecheck:backend && npm run typecheck:frontend",
+    "lint:frontend": "npm run lint --workspace frontend",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
     "infra:ps": "docker compose ps",
