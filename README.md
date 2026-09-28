@@ -32,6 +32,19 @@ log), and [`docs/plan.md`](./docs/plan.md) for the build sequence.
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    User[User Browser] --> NextJS[Next.js Dashboard]
+    NextJS -->|Session Cookies + REST| API[Express API + Bull Board]
+    API -->|Transactions & Idempotency| PG[(PostgreSQL)]
+    API -->|Delayed Jobs| Redis[(Redis + BullMQ)]
+    Redis -->|Per-Sender Lock + Lua Rate Limit| Worker[BullMQ Worker]
+    Worker -->|Update Status| PG
+    Worker -->|SMTP Delivery| SMTP[Ethereal SMTP]
+    Worker -->|Best-Effort Index| ES[(Elasticsearch)]
+    Worker -->|Rate-Limit Alerts| Slack[Slack Webhook / OAuth]
+```
+
 npm-workspaces monorepo: `backend/` (Express API + BullMQ worker, run as
 two separate processes) and `frontend/` (Next.js dashboard), sharing one
 root `package.json` for orchestration.
