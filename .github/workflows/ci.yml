@@ -28,11 +28,11 @@ jobs:
       - name: Typecheck backend
         run: npm run typecheck:backend
 
-      - name: Typecheck frontend
-        run: npm run typecheck:frontend
-
       - name: Lint frontend
         run: npm run lint:frontend
 
       - name: Build frontend
         run: npm run build:frontend
+
+      - name: Typecheck frontend
+        run: npm run typecheck:frontend
