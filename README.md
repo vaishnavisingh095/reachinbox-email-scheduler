@@ -1,5 +1,7 @@
 # ReachInbox Email Scheduler
 
+[![CI](https://github.com/vaishnavisingh095/reachinbox-email-scheduler/actions/workflows/ci.yml/badge.svg)](https://github.com/vaishnavisingh095/reachinbox-email-scheduler/actions/workflows/ci.yml)
+
 A restart-safe, rate-limited email campaign scheduler: schedule a campaign
 to a list of recipients, and a BullMQ-backed worker delivers each email at
 its scheduled time — subject to a per-sender minimum delay and dual
