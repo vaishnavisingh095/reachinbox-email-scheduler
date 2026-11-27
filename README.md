@@ -512,6 +512,3 @@ and preview URLs.
   manual/live scenarios listed above (concurrency race, crash-window
   reproduction, real OAuth flows) rather than unit/integration tests.
 
-## Demo
-
-[Demo video — add link before submission]
